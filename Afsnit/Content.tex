@@ -6,6 +6,8 @@ How do mandatory paternity leave quotas affect the life-cycle gender wage gap an
 
 Using Danish register data, \citet{kleven2019children} document a 20-percentage-point ``child penalty'' on mothers' earnings after first birth that does not appear for fathers, with mothers taking approximately 80 percent of total parental leave. \citet{kleven2019childpenalties} show the pattern is pervasive across countries, and \citet{patnaik2019reserving} finds that earmarked paternity quotas substantially shift leave toward fathers. Because such quotas are recent --- Denmark's 2022 use-or-lose reform is the leading example --- and their long-run career effects play out over decades, observational data cannot yet identify the causal impact: answering whether the female-earnings gain outweighs the household income loss requires a structural life-cycle model.
 
+We expect the quota to operate through two competing channels. By shifting leave from the mother to the father, it shortens the career interruption that drives the motherhood penalty, so her human capital depreciates less and her wages recover faster --- compressing the gender wage gap over the life cycle. But the same shift pulls the typically higher-earning father out of the labour market in the birth period, lowering household market income in the short run. What makes the question interesting is that these two channels need not move household welfare in the same direction as the wage gap: a quota can narrow the gap and still leave the household better \emph{or} worse off overall, so a smaller gap is not automatically a better outcome. Quantifying this trade-off between equity and household income is precisely what the structural model allows.
+
 \section*{Model}
 
 We propose a finite-horizon two-earner household model in the spirit of \citet{borella2023marriage}, indexed by $i \in \{1,2\}$ (father, mother) over $T$ periods. The household maximises joint expected lifetime utility by choosing consumption, hours, and the leave allocation, subject to a policy constraint on the father's minimum leave share. Table~\ref{tab:params} lists the parameters.
@@ -21,6 +23,8 @@ with period utility
     U(c_t, h_{1,t}, h_{2,t}, n_t) = \frac{c_t^{1+\eta}}{1+\eta} - \beta(n_t)\!\left(\frac{h_{1,t}^{1+\gamma}}{1+\gamma} + \frac{h_{2,t}^{1+\gamma}}{1+\gamma}\right),
 \end{equation}
 and $\beta(n_t) = \beta_0 + \beta_1\, n_t$.
+
+In words, each period the household weighs the marginal utility of consumption against the disutility of the two partners' working hours, and the term $\beta(n_t)$ makes hours more costly once a child is present ($\beta_1 > 0$), capturing the higher value of time at home with an infant. The continuation value $\rho\,\mathbb{E}_t[V_{t+1}(\cdot)]$ is what links today's hours and leave choices to their future payoff: working today and avoiding leave build human capital, which raises tomorrow's wages, so the household never chooses leave purely on its current cost.
 
 \subsection*{Wages and Human Capital}
 
@@ -64,7 +68,7 @@ A higher $\bar{q}$ shifts leave from mother to father, lowering her depreciation
 \begin{equation}
     V_0(n_0, a_0, k_{1,0}, k_{2,0};\, \bar{q}) \;=\; \tilde{V}_0(n_0, a_0, k_{1,0}, k_{2,0};\, \bar{q}=0),
 \end{equation}
-where $\tilde{V}_0$ is the value under $\bar{q}=0$ with consumption scaled by $(1+\xi)$ in every period. Tracing $\xi(\bar{q})$ and $G_t(\bar{q})$ jointly maps the policy frontier between long-run wage convergence and short-run household income loss.
+where $\tilde{V}_0$ is the value under $\bar{q}=0$ with consumption scaled by $(1+\xi)$ in every period. Intuitively, this equation compares household welfare in two worlds --- one without an earmarked quota ($\bar{q}=0$) and one with it ($\bar{q}>0$) --- and asks by how much we would have to raise or cut consumption in every period of the no-quota world to make the household exactly as well off as under the quota. A positive $\xi(\bar{q})$ therefore means the reform is welfare-improving, while a negative $\xi(\bar{q})$ means the household would need to be compensated to accept it. The advantage of this measure is that it expresses the welfare effect of reallocating leave on a single money-metric scale rather than in unitless utils, so the equity gain from a smaller wage gap and the cost of lost household income can be weighed against each other directly. Tracing $\xi(\bar{q})$ and $G_t(\bar{q})$ jointly maps the policy frontier between long-run wage convergence and short-run household income loss.
 
 \section*{Data}
 
